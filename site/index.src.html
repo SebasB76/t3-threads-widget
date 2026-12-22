@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tus hilos de T3 Code en la pantalla de inicio</title>
+<!-- explainer:head -->
+<style>
+  main { max-width: 600px; margin: 0 auto; padding: 28px 18px 64px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  p { margin: 0 0 12px; }
+  .lead, .caption { color: var(--ex-fg-muted); }
+  .caption { font-size: 13px; margin: 10px 0 0; }
+  .wallpaper { background: linear-gradient(160deg, #46586f, #6d6478 60%, #8b6f6a); border-radius: 14px; padding: 22px 12px; margin-top: 20px; display: flex; justify-content: center; }
+  .widget { width: 100%; max-width: 360px; height: 169px; box-sizing: border-box; padding: 12px; border-radius: 24px; background: #161618; color: #f4f4f5; font-family: -apple-system, var(--ex-font-ui); overflow: hidden; }
+  .head { display: flex; gap: 5px; font-size: 11px; font-weight: 500; color: #a1a1aa; align-items: center; margin-bottom: 6px; }
+  .head b { font-size: 12px; color: #f4f4f5; }
+  .head span:last-child { margin-left: auto; }
+  .row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .row i { flex: 0 0 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .row div { min-width: 0; font-size: 10px; line-height: 1.2; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row strong { display: block; font-size: 13px; font-weight: 600; color: #f4f4f5; overflow: hidden; text-overflow: ellipsis; }
+  .row em { font-style: normal; font-weight: 500; color: var(--c); }
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 12px; }
+  .steps > li { counter-increment: step; background: var(--ex-bg-subtle); border-radius: var(--ex-radius-lg); padding: 16px; }
+  .steps h3 { margin: 0 0 6px; font-size: 15px; }
+  .steps h3::before { content: counter(step) ". "; color: var(--ex-fg-muted); }
+  .steps p:last-child { margin-bottom: 0; }
+  .button { display: block; width: 100%; box-sizing: border-box; min-height: 48px; border: 0; border-radius: 12px; padding: 13px 16px; margin-top: 10px; font: 600 15px/1.4 var(--ex-font-ui); text-align: center; text-decoration: none; background: var(--ex-fg); color: var(--ex-bg); cursor: pointer; }
+  .button.secondary { background: transparent; color: var(--ex-fg); box-shadow: inset 0 0 0 1px var(--ex-border-strong); }
+  .notice { font-size: 13px; color: var(--ex-fg-muted); margin-top: 10px; }
+  textarea { width: 100%; box-sizing: border-box; height: 120px; margin-top: 10px; font: 12px/1.4 monospace; background: var(--ex-bg); color: var(--ex-fg); border: 1px solid var(--ex-border-strong); border-radius: 10px; padding: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 10px 10px 0; border-top: 1px solid var(--ex-border); }
+  th { font-weight: 600; width: 34%; }
+  ul { padding-left: 18px; margin: 0; } li { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tus hilos de T3 Code en la pantalla de inicio</h1>
+  <p class="lead">Ves qué hilo te espera, cuál trabaja y cuál terminó. Tocas uno y se abre en T3 Code.</p>
+
+  <div class="wallpaper">
+    <div class="widget" aria-label="Ejemplo del widget mediano">
+      <div class="head"><b>T3 Code</b><span>2 te esperan · 1 trabajando</span><span>14:32 ↻</span></div>
+      <div class="row" style="--c:#fcd34d"><i></i><div><strong>Migrar la base de datos de clientes</strong><em>Pide permiso</em> · 14:30 · tienda · Lenovo</div></div>
+      <div class="row" style="--c:#a5b4fc"><i></i><div><strong>Elegir el logo</strong><em>Te pregunta</em> · 14:21 · landing · HP</div></div>
+      <div class="row" style="--c:#7dd3fc"><i></i><div><strong>Reintentar cobros fallidos</strong><em>Trabajando</em> · 14:10 · pagos · Lenovo</div></div>
+      <div class="row" style="--c:#6ee7b7"><i></i><div><strong>Resumen semanal</strong><em>Terminó</em> · 13:58 · notas · HP</div></div>
+    </div>
+  </div>
+  <p class="caption">Dibujo del tamaño mediano, con hilos inventados. También hay pequeño (3 hilos) y grande (8).</p>
+
+  <h2>Ponlo en tu iPhone 11</h2>
+  <ol class="steps">
+    <li>
+      <h3>Instala Scriptable</h3>
+      <p>Es gratis y funciona en iOS 27. Necesitas la versión 1.8.4 o una más nueva.</p>
+      <a class="button secondary" href="https://apps.apple.com/app/scriptable/id1405459188">Abrir en la App Store</a>
+    </li>
+    <li>
+      <h3>Copia el script</h3>
+      <p id="machines"></p>
+      <button class="button" id="copy" type="button" disabled>Cargando…</button>
+      <p class="notice" id="copied" role="status"></p>
+      <textarea id="fallback" readonly hidden aria-label="Script"></textarea>
+    </li>
+    <li>
+      <h3>Pégalo en Scriptable</h3>
+      <p>Abre Scriptable, toca <strong>+</strong> y pega. Toca el título de arriba y ponle <strong>Hilos T3</strong>. Termina con <strong>Done</strong>.</p>
+    </li>
+    <li>
+      <h3>Conecta tus máquinas</h3>
+      <p>Toca el script para abrir su menú y elige <strong>Conectar</strong>. Toca <strong>Crear el código en T3 Code</strong>: se abre Safari en Compartir y acceso. Si te pide entrar, usa la misma cuenta de T3 Connect.</p>
+      <p>En <strong>Clientes autorizados</strong>, toca <strong>Crear enlace</strong> dos veces: la primera abre la ventana y la segunda lo crea. Luego toca <strong>Copiar código</strong>. En inglés son Authorized clients, Create link y Copy code.</p>
+      <p>Vuelve a Scriptable, elige <strong>Conectar</strong> otra vez y pega el código. Dura 5 minutos y sirve una sola vez. Repite con cada máquina, que debe estar encendida.</p>
+    </li>
+    <li>
+      <h3>Agrega el widget</h3>
+      <p>Mantén presionada la pantalla de inicio, toca <strong>Editar</strong> y luego <strong>Añadir widget</strong>. Busca Scriptable y elige el mediano o el grande.</p>
+      <p>Mantén presionado el widget, toca <strong>Editar widget</strong> y en <strong>Script</strong> elige <strong>Hilos T3</strong>.</p>
+    </li>
+  </ol>
+
+  <h2>Lo que conviene saber</h2>
+  <ul>
+    <li><strong>No es en vivo.</strong> Pide datos nuevos cada 5 minutos como mínimo, pero iOS decide cuándo. La hora de arriba dice de cuándo son. Tócala, junto a la flecha, para actualizar.</li>
+    <li><strong>La laptop debe estar encendida.</strong> Si está apagada, ves sus últimos hilos en gris con el aviso «sin conexión».</li>
+    <li><strong>Reconecta cada 30 días.</strong> El widget te avisa 3 días antes.</li>
+    <li><strong>Solo puede leer.</strong> No escribe ni aprueba nada, pero su permiso alcanza para leer tus conversaciones. Queda guardado en el llavero de Scriptable. Si pierdes el iPhone, revócalo en Clientes autorizados.</li>
+  </ul>
+
+  <h2>Hay otros dos caminos</h2>
+  <table>
+    <tr><th>Widget de la app T3 Code</th><td>Se llama <strong>Agent Activity</strong> y ya viene en la app. Muestra solo los agentes activos y se actualiza cuando abres T3 Code. A los 10 minutos marca lo pendiente como desactualizado.</td></tr>
+    <tr><th>App propia en SwiftUI</th><td>Necesita una Mac con Xcode. Con cuenta gratis de Apple la app vence a los 7 días y hay que reinstalarla. Para evitarlo hace falta la cuenta de desarrollador, de $99 al año. No la hice: para probar la idea, Scriptable alcanza.</td></tr>
+  </table>
+  <p class="caption">Código: <a href="https://github.com/SebasB76/t3-threads-widget">github.com/SebasB76/t3-threads-widget</a></p>
+</main>
+<script>
+  const HOST = /^[a-z0-9-]+(\.[a-z0-9-]+)*\.(t3coderelay\.com|ts\.net)$/;
+  const NAME = /^[A-Za-z0-9 _-]{1,20}$/;
+  const ENVIRONMENT = /^[0-9a-f-]{36}$/;
+  const EMPTY_PRESETS = "const PRESET_MACHINES = [];";
+
+  const machines = [...new URLSearchParams(location.hash.slice(1))].flatMap(([name, value]) => {
+    const [host, environmentId] = value.split("~");
+    if (!NAME.test(name) || !HOST.test(host) || !ENVIRONMENT.test(environmentId ?? "")) return [];
+    return [{ name, url: `https://${host}`, environmentId }];
+  });
+
+  const copyButton = document.getElementById("copy");
+  const status = document.getElementById("copied");
+  const fallback = document.getElementById("fallback");
+  const names = machines.map((machine) => machine.name).join(" y ");
+  document.getElementById("machines").textContent = machines.length
+    ? `Este enlace ya le pone la dirección de ${names}.`
+    : "Este enlace no trae tus máquinas. Escribirás su dirección al conectarlas.";
+
+  fetch("T3Threads.js", { cache: "no-store" })
+    .then((response) => (response.ok ? response.text() : Promise.reject(response.status)))
+    .then((source) => {
+      const script = source.replace(EMPTY_PRESETS, () => `const PRESET_MACHINES = ${JSON.stringify(machines)};`);
+      copyButton.disabled = false;
+      copyButton.textContent = "Copiar el script";
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(script);
+          status.textContent = "Copiado. Ahora pégalo en Scriptable.";
+        } catch {
+          fallback.hidden = false;
+          fallback.value = script;
+          fallback.select();
+          status.textContent = "Selecciona todo el texto de abajo y cópialo.";
+        }
+      });
+    })
+    .catch(() => {
+      copyButton.textContent = "No se pudo cargar. Recarga la página.";
+    });
+</script>
+</body>
+</html>
